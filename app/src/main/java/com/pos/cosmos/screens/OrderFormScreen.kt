@@ -3377,7 +3377,7 @@ private suspend fun saveOrder(
             add("orderItems", itemsArray)
             addProperty("orderNo", orderNo.toIntOrNull() ?: 0)
             addProperty("salesRefId", salesRefId)
-            addProperty("orderDate", SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault()).format(Date()))
+            // orderDate omitted: bill-service stamps server time, same as the web order form
             addProperty("customerId", customerId)
             // Pass customerName when customerId is 0 (for new customer creation)
             if (customerId <= 0 && customerName.isNotEmpty()) {
@@ -3751,7 +3751,7 @@ private suspend fun updateOrder(
             addProperty("id", orderId)
             addProperty("orderNo", orderNo.toIntOrNull() ?: 0)
             addProperty("salesRefId", salesRefId)
-            addProperty("orderDate", SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault()).format(Date()))
+            // orderDate omitted: bill-service keeps the existing order date, same as the web order form
             addProperty("customerId", customerId)
             if (customerId <= 0 && customerName.isNotEmpty()) {
                 addProperty("customerName", customerName)
@@ -3853,7 +3853,7 @@ private suspend fun createBillByAcceptedOrder(
             addProperty("id", orderId)
             addProperty("orderNo", orderNo.toIntOrNull() ?: 0)
             addProperty("salesRefId", salesRefId)
-            addProperty("orderDate", SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault()).format(Date()))
+            addProperty("orderDate", SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(Date()))
             addProperty("customerId", customerId)
             addProperty("discountValue", discountValue)
             addProperty("discountPercentage", discountPercentage)
